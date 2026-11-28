@@ -33,6 +33,8 @@
     "files": [
       "electron/main.cjs",
       "electron/notaMcpTransport.cjs",
+      "electron/notaDjController.cjs",
+      "electron/djPreload.cjs",
       "electron/api/loadApi.cjs",
       "app/**/*",
       "assets/**/*",

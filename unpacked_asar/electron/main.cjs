@@ -130265,6 +130265,23 @@ import_electron29.app.whenReady().then(() => {
   } catch (err) {
     console.error("[main] failed to create tray:", err);
   }
+  try {
+    const { registerNotaDjController } = require("./notaDjController.cjs");
+    const djController = registerNotaDjController({
+      app: import_electron29.app,
+      BrowserWindow: import_electron29.BrowserWindow,
+      ipcMain: import_electron29.ipcMain,
+      dialog: import_electron29.dialog
+    });
+    if (process.argv.includes("--dj")) {
+      djController.openDjWindow();
+    }
+    import_electron29.globalShortcut?.register("CommandOrControl+Shift+D", () => {
+      djController.openDjWindow();
+    });
+  } catch (err) {
+    console.error("[main] failed to init Nota DJ Mixer:", err);
+  }
   const libraryPaths = {
     music: import_electron29.app.getPath("music"),
     documents: import_electron29.app.getPath("documents")

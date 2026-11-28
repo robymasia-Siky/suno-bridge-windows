@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nota DJ Mixer — Traktor Mode & AI Mix</title>
+  <link rel="stylesheet" href="./dj.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Transport Bar (Studio Dark) -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="connDot"></span>
+        <span class="brand-title">Nota DJ</span>
+        <span class="conn-text" id="connText">Connecting to Nota MCP…</span>
+      </div>
+
+      <div class="transport-cluster">
+        <button class="btn btn-icon" id="btnPlay" title="Play (Space)">▶</button>
+        <button class="btn btn-icon" id="btnStop" title="Stop">■</button>
+        <div class="pill-group">
+          <span class="pill-label">BPM</span>
+          <input type="number" id="bpmInput" class="num-input" min="40" max="220" step="0.1" value="124.0" />
+          <button class="btn btn-xs" id="btnTapTempo" title="Tap Tempo">TAP</button>
+        </div>
+        <div class="pill-group">
+          <span class="pill-label">QUANT</span>
+          <select id="quantSelect" class="select-input">
+            <option value="4">1 Bar</option>
+            <option value="2">1/2</option>
+            <option value="1">1/4</option>
+            <option value="0.5">1/8</option>
+            <option value="0">Free</option>
+          </select>
+        </div>
+        <div class="pill-group">
+          <span class="pill-label">KEY</span>
+          <span class="key-badge" id="projectKey">—</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="segmented" id="deckModeToggle">
+          <button class="seg-btn active" data-decks="2">2 Decks</button>
+          <button class="seg-btn" data-decks="4">4 Decks</button>
+        </div>
+        <button class="btn btn-accent" id="btnSetupDecks" title="Crea/configura i Deck in Nota con EQ-3 e Auto Filter">Setup DJ Decks</button>
+        <button class="btn" id="btnRefresh" title="Sincronizza con Nota">Sync</button>
+      </div>
+    </header>
+
+    <!-- Main Deck Grid -->
+    <main class="decks-grid decks-2" id="decksGrid"></main>
+
+    <!-- Bottom Master Crossfader & AI Intelligent Mix Bar -->
+    <footer class="bottom-dock">
+      <!-- Crossfader Panel -->
+      <section class="panel crossfader-panel">
+        <div class="panel-head">
+          <span class="panel-title">CROSSFADER A ↔ B</span>
+          <div class="segmented curve-seg" id="curveSelect">
+            <button class="seg-btn active" data-curve="power">Power</button>
+            <button class="seg-btn" data-curve="linear">Linear</button>
+            <button class="seg-btn" data-curve="cut">Cut</button>
+          </div>
+        </div>
+        <div class="xfader-row">
+          <button class="btn btn-xs xf-snap" data-xf="-1">A</button>
+          <div class="xfader-track-wrap">
+            <input type="range" id="crossfader" class="xfader-slider" min="-1" max="1" step="0.005" value="0" />
+            <div class="xfader-ticks">
+              <span>A</span><span>|</span><span>CENTER</span><span>|</span><span>B</span>
+            </div>
+          </div>
+          <button class="btn btn-xs xf-snap" data-xf="1">B</button>
+          <button class="btn btn-xs xf-snap" data-xf="0" title="Reset Center">CTR</button>
+        </div>
+        <div class="xf-readout">
+          <span>Deck A: <b id="xfGainA">100%</b></span>
+          <span>Deck B: <b id="xfGainB">100%</b></span>
+        </div>
+      </section>
+
+      <!-- Master Meter & Volume -->
+      <section class="panel master-panel">
+        <div class="panel-head">
+          <span class="panel-title">MASTER</span>
+          <span class="mono-val" id="masterVolVal">0.0 dB</span>
+        </div>
+        <div class="master-body">
+          <canvas id="masterMeter" class="master-meter-canvas" width="44" height="72"></canvas>
+          <input type="range" id="masterVol" class="v-fader-input" min="0" max="1" step="0.005" value="0.85" />
+        </div>
+      </section>
+
+      <!-- AI Intelligent Mix Panel -->
+      <section class="panel ai-panel">
+        <div class="panel-head">
+          <span class="panel-title">AI INTELLIGENT MIX</span>
+          <span class="ai-status" id="aiStatus">Ready · Manual override active</span>
+        </div>
+        <div class="ai-controls">
+          <select id="aiDirection" class="select-input">
+            <option value="A->B">Deck A → Deck B</option>
+            <option value="B->A">Deck B → Deck A</option>
+          </select>
+          <select id="aiStyle" class="select-input">
+            <option value="bass_swap">Bass Swap (Club)</option>
+            <option value="filter_sweep">Filter Sweep</option>
+            <option value="smooth">Smooth Blend</option>
+            <option value="drop_cut">Drop Cut</option>
+          </select>
+          <select id="aiBars" class="select-input">
+            <option value="4">4 Bars</option>
+            <option value="8" selected>8 Bars</option>
+            <option value="16">16 Bars</option>
+            <option value="32">32 Bars</option>
+          </select>
+          <button class="btn btn-accent" id="btnAutoMix">AUTO MIX</button>
+          <button class="btn btn-danger hidden" id="btnAbortMix">STOP AI</button>
+        </div>
+        <div class="ai-progress-bar">
+          <div class="ai-progress-fill" id="aiProgressFill"></div>
+        </div>
+      </section>
+    </footer>
+  </div>
+
+  <script src="./dj.js"></script>
+</body>
+</html>
