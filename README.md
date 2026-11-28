@@ -15,6 +15,15 @@ Oltre ad Ableton Live (via OSC), **Suno Bridge** integra un trasporto ibrido nat
 3. Suno Bridge rileva automaticamente Nota (in modalità `auto`), legge BPM/loop/tonalità e inserisce gli stem e le clip audio/MIDI generate da Suno direttamente nelle tracce e nella **Session View** di Nota.
 4. *(Opzionale)* Variabili d'ambiente supportate: `SUNO_DAW_TARGET=auto|nota|ableton`, `NOTA_MCP_PORT=3900`, `NOTA_MCP_URL=http://127.0.0.1:3900`.
 
+### 🎧 Nota DJ Mixer (Traktor Mode & AI Intelligent Mix)
+
+**Suno Bridge** include una console DJ dedicata con interfaccia fedele a **Nota Studio Dark** ([`dj.html`](unpacked_asar/app/dj.html), [`notaDjController.cjs`](unpacked_asar/electron/notaDjController.cjs)) per mixare dal vivo con Nota:
+
+- **Avvio rapido:** fai doppio clic su [`launch-dj-mixer.bat`](launch-dj-mixer.bat), avvia l'`.exe` con `--dj`, oppure premi **`Ctrl + Shift + D`** mentre Suno Bridge è aperto.
+- **2 / 4 Deck & Setup 1-clic:** premi **`Setup DJ Decks`** per creare/armare automaticamente i Deck in Nota con **`Nota EQ-3`** (Isolator 3 bande + Kill) e **`Auto Filter`** (LPF/HPF bipolare), oltre a **Session Slot Launcher**, **Fader**, **VU Meter 60fps** e tasti **M / S / CUE** (preascolto in cuffia sull'uscita Cue di Nota).
+- **Crossfader A ↔ B:** curve selezionabili (**Power**, **Linear**, **Cut**), assegnazione per traccia (`A | — | B`) e scorciatoie da tastiera (`Space` Play/Stop, `←`/`→` Crossfader).
+- **AI Intelligent Mix (`AUTO MIX`):** transizioni beatmatched su `4 / 8 / 16 / 32` battute con stili **`Bass Swap (Club)`**, **`Filter Sweep`**, **`Smooth Blend`** e **`Drop Cut`**, con **override manuale istantaneo** appena tocchi un fader, il crossfader o un EQ.
+
 ---
 
 ## 📑 Indice
