@@ -2,7 +2,18 @@
 
 ![Suno Bridge Windows Hero Banner](docs/images/hero-banner.jpg)
 
-Porting completo per **Windows** di **Suno Bridge** (`suno-link` v0.7.33) e **Server MCP Autonomo (Model Context Protocol)** per consentire ad agenti AI (come Antigravity, Cursor, Claude Desktop) di agire come produttori musicali: autenticandosi sul tuo profilo Suno, generando tracce e inserendole in tempo reale dentro **Ableton Live**.
+Porting completo per **Windows** di **Suno Bridge** (`suno-link` v0.7.33) e **Server MCP Autonomo (Model Context Protocol)** per consentire ad agenti AI (come Antigravity, Cursor, Claude Desktop) di agire come produttori musicali: autenticandosi sul tuo profilo Suno, generando tracce e inserendole in tempo reale dentro **Ableton Live** o **Nota DAW** (`Nota.Mcp`).
+
+---
+
+## 🎛️ Supporto Nativo per Nota DAW (MCP)
+
+Oltre ad Ableton Live (via OSC), **Suno Bridge** integra un trasporto ibrido nativo ([`notaMcpTransport.cjs`](unpacked_asar/electron/notaMcpTransport.cjs)) che si collega direttamente al server MCP di **[Nota](https://github.com/nota-daw/nota)** (`http://127.0.0.1:3900`), senza script o software esterni:
+
+1. Apri **Nota** → **Settings → MCP** e attiva il server MCP (porta predefinita `3900`).
+2. Avvia **Suno Bridge** (`cd unpacked_asar && npx electron .`).
+3. Suno Bridge rileva automaticamente Nota (in modalità `auto`), legge BPM/loop/tonalità e inserisce gli stem e le clip audio/MIDI generate da Suno direttamente nelle tracce e nella **Session View** di Nota.
+4. *(Opzionale)* Variabili d'ambiente supportate: `SUNO_DAW_TARGET=auto|nota|ableton`, `NOTA_MCP_PORT=3900`, `NOTA_MCP_URL=http://127.0.0.1:3900`.
 
 ---
 

@@ -110629,17 +110629,23 @@ function createSunoControlClient(opts = {}) {
     emit({ ...INITIAL_STATE });
   }
   function createTransport() {
-    const transport = createUdpAckClient({
-      host: "127.0.0.1",
-      sendPort: opts.sendPort,
-      recvPort: opts.recvPort,
-      defaultTimeoutMs: DEFAULT_COMMAND_TIMEOUT_MS,
-      // udpAckClient wants {warn, debug}; SunoControlClientOpts only requires
-      // {log, warn, error}. Forward warn directly; route debug through log so
-      // callers that pass a custom logger see the diagnostics.
-      logger: { warn: logger.warn.bind(logger), debug: logger.log.bind(logger) },
-      createSocket: opts.createSocket,
-      onOscError: opts.onOscError
+    const { createHybridNotaTransport } = require("./notaMcpTransport.cjs");
+    const transport = createHybridNotaTransport({
+      udpOpts: {
+        host: "127.0.0.1",
+        sendPort: opts.sendPort,
+        recvPort: opts.recvPort,
+        defaultTimeoutMs: DEFAULT_COMMAND_TIMEOUT_MS,
+        // udpAckClient wants {warn, debug}; SunoControlClientOpts only requires
+        // {log, warn, error}. Forward warn directly; route debug through log so
+        // callers that pass a custom logger see the diagnostics.
+        logger: { warn: logger.warn.bind(logger), debug: logger.log.bind(logger) },
+        createSocket: opts.createSocket,
+        onOscError: opts.onOscError
+      },
+      createUdpAckClient,
+      createKeepaliveLink,
+      logger
     });
     udpAck = transport;
     backgroundPolling = { transport, episode: 0, compositeUsable: false, inFlight: /* @__PURE__ */ new Map() };

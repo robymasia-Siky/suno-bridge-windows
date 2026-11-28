@@ -32,6 +32,7 @@
     },
     "files": [
       "electron/main.cjs",
+      "electron/notaMcpTransport.cjs",
       "electron/api/loadApi.cjs",
       "app/**/*",
       "assets/**/*",
